@@ -1,0 +1,31 @@
+{
+  "eos_id": "eos4djh",
+  "slug": "datamol-basic-descriptors",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "unreleased",
+  "caveat": "The sas output uses how often each fragment appears in about 1 million PubChem molecules, which the authors never published. The other 21 descriptors are formulas and rules, with nothing fitted.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "sa-score-fragment-scores",
+      "status": "unreleased",
+      "dataset_role": "reference-set",
+      "dataset": "About 1 million PubChem molecules behind the fragment scores of RDKit's SA_Score (fpscores.pkl.gz), Ertl and Schuffenhauer 2009",
+      "reason_code": "not_released",
+      "reason": "Only the table of fragment scores is public, shipped with RDKit; the molecules it was counted on were never published.",
+      "dataset_url": "https://doi.org/10.1186/1758-2946-1-8",
+      "evidence": "model/framework/code/main.py: dm.descriptors.compute_many_descriptors; datamol 0.12.5 descriptors/descriptors.py:19-38 (_sasscorer calls RDKit Contrib/SA_Score sascorer.calculateScore, which reads fpscores.pkl.gz); paper (PMC3225829): 'One million molecules representatively selected from PubChem served as a training set'; qed and clogp are constants written in RDKit's code; model/checkpoints holds only README.md",
+      "confidence": "high",
+      "note": "Same table as eos9ei3. qed (weights set on approved drugs) and clogp (Crippen atom contributions) are constants inside published formulas, not a data dependency."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
